@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    // Arabic is the default language of the site.
+    return [{ source: "/", destination: "/ar", permanent: false }];
+  },
 };
 
 export default nextConfig;

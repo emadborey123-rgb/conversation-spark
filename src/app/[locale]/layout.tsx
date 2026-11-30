@@ -1,13 +1,20 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Cairo } from "next/font/google";
+import { Alexandria, Poppins } from "next/font/google";
 import "../globals.css";
 import { dirOf, isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
-const cairo = Cairo({
-  variable: "--font-cairo",
-  subsets: ["arabic", "latin"],
+// Poppins renders Latin text; Arabic text falls through to Alexandria.
+const poppins = Poppins({
+  variable: "--font-poppins",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+});
+
+const alexandria = Alexandria({
+  variable: "--font-alexandria",
+  subsets: ["arabic"],
   weight: ["400", "500", "600", "700", "800"],
 });
 
@@ -42,7 +49,7 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} dir={dirOf(locale)}>
-      <body className={`${cairo.variable} font-sans antialiased`}>
+      <body className={`${poppins.variable} ${alexandria.variable} font-sans antialiased`}>
         {children}
       </body>
     </html>

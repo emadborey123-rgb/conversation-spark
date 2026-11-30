@@ -87,9 +87,9 @@ export default async function HomePage({
             <Image
               src="/logo-horizontal.svg"
               alt="Conversation Spark"
-              width={1218}
-              height={300}
-              className="h-10 w-auto sm:h-12"
+              width={195}
+              height={48}
+              className="h-10 w-[162px] sm:h-12 sm:w-[195px]"
               priority
             />
           </Link>
@@ -291,7 +291,7 @@ export default async function HomePage({
 
       <footer className="relative border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 text-sm text-[#9a9dd0] sm:flex-row sm:px-8">
-          <Image src="/logo-horizontal.svg" alt="Conversation Spark" width={1218} height={300} className="h-9 w-auto" />
+          <Image src="/logo-horizontal.svg" alt="Conversation Spark" width={146} height={36} className="h-9 w-[146px]" />
           <span>{t.footer.links.join(" · ")}</span>
           <span>© {new Date().getFullYear()}</span>
         </div>

@@ -1,29 +1,72 @@
 @import "tailwindcss";
 
-/* Conversation Spark brand colors (temporary until the visual identity is final) */
+/* Conversation Spark, "Spark at night" direction */
 @theme {
-  --color-navy: #060c29;
-  --color-navy-soft: #0f1640;
-  --color-gold: #efa229;
-  --color-spark: #eb7639;
-  --color-cyan: #1fd8ee;
-  --color-purple: #7056a1;
-  --color-magenta: #9f3374;
-  --color-ink: #0b1230;
-  --color-paper: #f7f6f2;
-  --font-sans: var(--font-arabic), var(--font-latin), system-ui, sans-serif;
+  --color-night: #0a0c33;
+  --color-night-2: #12154a;
+  --color-gold: #fdba2c;
+  --color-flame: #f57c1f;
+  --color-cyan: #22d3ee;
+  --color-violet: #7c4dff;
+  --color-magenta: #e0399a;
+  --color-mist: #d6d8f5;
+  --color-haze: #b9bce6;
+  --color-plum: #1a1030;
+  --font-sans: var(--font-cairo), system-ui, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
+  background: var(--color-night);
 }
 
 body {
-  background: var(--color-paper);
-  color: var(--color-ink);
+  background: var(--color-night);
+  color: #fff;
+  overflow-x: clip;
 }
 
-/* English pages prefer the Latin font first */
-.font-en {
-  font-family: var(--font-latin), var(--font-arabic), system-ui, sans-serif;
+/* Orange to gold action gradient */
+.btn-spark {
+  background: linear-gradient(90deg, var(--color-flame), var(--color-gold));
+  color: var(--color-plum);
+  box-shadow: 0 10px 30px rgb(245 124 31 / 0.35);
+}
+[dir="rtl"] .btn-spark {
+  background: linear-gradient(270deg, var(--color-flame), var(--color-gold));
+}
+
+.text-spark {
+  background: linear-gradient(90deg, var(--color-flame), var(--color-gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+[dir="rtl"] .text-spark {
+  background-image: linear-gradient(270deg, var(--color-flame), var(--color-gold));
+}
+
+/* Frosted glass cards */
+.glass {
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.03));
+  border: 1px solid rgb(255 255 255 / 0.14);
+}
+
+.glow {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  pointer-events: none;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-float { animation: none; }
+  html { scroll-behavior: auto; }
 }

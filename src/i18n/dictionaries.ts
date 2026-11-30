@@ -2,64 +2,65 @@ import type { Locale } from "./config";
 
 const ar = {
   meta: {
-    title: "Conversation Spark | اتكلم إنجليزي بثقة",
+    title: "Conversation Spark | بطّل تذاكر إنجليزي، ابدأ تتكلمه",
     description:
-      "منصة لممارسة التحدث بالإنجليزية في جلسات فردية مع مدربين محترفين، 25 أو 50 دقيقة، من أي مكان.",
+      "جلسات محادثة إنجليزي فردية مع مدربين حقيقيين، 25 أو 50 دقيقة، بالفيديو جوه المنصة. لمصر والخليج.",
   },
   nav: {
+    home: "الرئيسية",
     how: "إزاي بتشتغل",
     why: "ليه إحنا",
-    coaches: "للمدربين",
-    login: "تسجيل الدخول",
+    coaches: "انضم كمدرب",
     switchLang: "English",
+    login: "دخول",
+    signup: "حساب جديد",
   },
   hero: {
-    badge: "قريباً في مصر والخليج",
-    title: "اتكلم إنجليزي بثقة.",
-    titleAccent: "جلسة واحدة كل مرة.",
-    subtitle:
-      "احجز جلسة محادثة فردية مع مدرب محترف، 25 أو 50 دقيقة، جوه المنصة ومن غير أي برامج إضافية. ركّز على الكلام، مش على القواعد.",
-    primary: "سجّل اهتمامك",
-    secondary: "إزاي بتشتغل؟",
-    note: "أول جلسة تجريبية مجانية عند الإطلاق.",
+    pill: "رحلتك للطلاقة تبدأ بمحادثة",
+    title: "بطّل تذاكر إنجليزي.",
+    titleAccent: "ابدأ تتكلمه.",
+    leadStart: "جلسات محادثة فردية مع مدربين حقيقيين، 25 أو 50 دقيقة، تبني ثقتك وتطلق ",
+    leadBold: "طلاقتك في الإنجليزي",
+    leadEnd: "، مهما كان مستواك.",
+    primary: "احجز جلستك المجانية",
+    secondary: "شوف إزاي بتشتغل",
+    soonNote: "قريباً: التسجيل بيفتح مع الإطلاق.",
+    ticks: ["مدربين\nموثّقين", "احجز\nعلى وقتك", "فيديو جوه\nالمنصة", "إلغاء مجاني\nقبل 24 ساعة"],
+    chips: ["محادثة حقيقية", "25 أو 50 دقيقة", "كل المستويات"],
   },
   how: {
-    title: "إزاي بتشتغل",
+    title: "إزاي بتشتغل الجلسات",
+    subtitle: "تلات خطوات من التسجيل لأول محادثة.",
     steps: [
       {
         title: "اختار مدربك",
-        body: "اتصفح المدربين، وشوف فيديو التعريف والتقييمات والسعر، واختار اللي يناسبك.",
+        body: "صفّي المدربين حسب هدفك وسعرك، وشوف فيديو التعريف قبل ما تحجز.",
       },
       {
         title: "احجز معادك",
-        body: "اختار جلسة 25 أو 50 دقيقة في الوقت اللي يناسبك، وادفع بالكارت بأمان.",
+        body: "جلسة 25 أو 50 دقيقة في الوقت اللي يناسبك، والدفع بالكارت بأمان.",
       },
       {
-        title: "اتكلم واتطوّر",
-        body: "ادخل الجلسة بالفيديو من الموقع مباشرة، واتكلم براحتك مع مدرب بيساعدك تتطور.",
+        title: "اتكلم جوه المنصة",
+        body: "الجلسة فيديو من المتصفح مباشرة، من غير أي برامج إضافية.",
       },
     ],
   },
   why: {
     title: "ليه Conversation Spark؟",
+    subtitle: "معمولة عشان تتكلم، مش عشان تذاكر.",
     items: [
-      {
-        title: "كلام بس",
-        body: "الجلسات معمولة عشان تتكلم. مش محاضرات ولا واجبات.",
-      },
-      {
-        title: "مدربين مختارين بعناية",
-        body: "كل مدرب بيقدّم بياناته وشهادته أو خبرته وفيديو تعريف قبل ما يتقبل.",
-      },
-      {
-        title: "فيديو جوه المنصة",
-        body: "مش محتاج Zoom ولا أي برنامج. الجلسة بتشتغل من المتصفح.",
-      },
-      {
-        title: "دفع آمن وحقك محفوظ",
-        body: "لو المدرب ماحضرش أو لغيت قبلها بـ 24 ساعة، فلوسك بترجعلك.",
-      },
+      { title: "كلام بس", body: "مفيش محاضرات ولا واجبات. الجلسة كلها ليك عشان تتكلم." },
+      { title: "مدربين مختارين بعناية", body: "كل مدرب بيقدّم بياناته وشهادته أو خبرته وفيديو تعريف قبل ما يتقبل." },
+      { title: "إنت اللي تختار السعر", body: "كل مدرب بيحدد سعره، فتلاقي اللي يناسب ميزانيتك." },
+      { title: "فلوسك محفوظة", body: "لو المدرب ماحضرش أو لغيت قبلها بـ 24 ساعة، فلوسك بترجعلك." },
     ],
+  },
+  trial: {
+    titleStart: "أول جلسة ",
+    titleAccent: "علينا.",
+    body: "جلسة تجريبية مجانية 25 دقيقة عند الإطلاق، تتعرف فيها على المنصة وتختبر مستواك.",
+    cta: "ابدأ دلوقتي",
   },
   coaches: {
     title: "إنت مدرب إنجليزي؟",
@@ -68,8 +69,7 @@ const ar = {
   },
   soon: "قريباً",
   footer: {
-    rights: "جميع الحقوق محفوظة.",
-    tagline: "منصة ممارسة التحدث بالإنجليزية.",
+    links: ["عن المنصة", "الشروط", "الخصوصية", "تواصل معنا"],
   },
 };
 
@@ -77,64 +77,65 @@ type Dictionary = typeof ar;
 
 const en: Dictionary = {
   meta: {
-    title: "Conversation Spark | Speak English with confidence",
+    title: "Conversation Spark | Stop studying English. Start speaking it.",
     description:
-      "Practice speaking English in 1:1 sessions with professional coaches. 25 or 50 minutes, from anywhere.",
+      "1:1 English conversation sessions with real coaches, 25 or 50 minutes, by video inside the platform. For Egypt and the Gulf.",
   },
   nav: {
+    home: "Home",
     how: "How it works",
     why: "Why us",
-    coaches: "For coaches",
-    login: "Log in",
+    coaches: "Become a coach",
     switchLang: "العربية",
+    login: "Log in",
+    signup: "Sign up",
   },
   hero: {
-    badge: "Coming soon to Egypt and the Gulf",
-    title: "Speak English with confidence.",
-    titleAccent: "One session at a time.",
-    subtitle:
-      "Book a 1:1 conversation session with a professional coach, 25 or 50 minutes, right inside the platform with nothing to install. Focus on speaking, not grammar drills.",
-    primary: "Join the waitlist",
-    secondary: "How does it work?",
-    note: "Your first trial session is free at launch.",
+    pill: "Fluency starts with a conversation",
+    title: "Stop studying English.",
+    titleAccent: "Start speaking it.",
+    leadStart: "1:1 conversation sessions with real coaches, 25 or 50 minutes, that build your confidence and unlock ",
+    leadBold: "your English fluency",
+    leadEnd: ", whatever your level.",
+    primary: "Book your free session",
+    secondary: "See how it works",
+    soonNote: "Coming soon: sign-up opens at launch.",
+    ticks: ["Vetted\ncoaches", "Book on\nyour time", "Video inside\nthe platform", "Free cancellation\n24h ahead"],
+    chips: ["Real conversation", "25 or 50 minutes", "All levels"],
   },
   how: {
-    title: "How it works",
+    title: "How sessions work",
+    subtitle: "Three steps from sign-up to your first conversation.",
     steps: [
       {
         title: "Pick your coach",
-        body: "Browse coaches, watch their intro video, read reviews, compare prices and choose the one for you.",
+        body: "Filter coaches by goal and price, and watch their intro video before you book.",
       },
       {
         title: "Book a time",
-        body: "Choose a 25 or 50 minute session at a time that suits you, and pay securely by card.",
+        body: "A 25 or 50 minute session whenever suits you, with secure card payment.",
       },
       {
-        title: "Talk and grow",
-        body: "Join the video session straight from the website and speak freely with a coach who helps you improve.",
+        title: "Talk inside the platform",
+        body: "Sessions run by video right in your browser, nothing to install.",
       },
     ],
   },
   why: {
     title: "Why Conversation Spark?",
+    subtitle: "Built for speaking, not studying.",
     items: [
-      {
-        title: "All about speaking",
-        body: "Sessions are built for you to talk. No lectures, no homework.",
-      },
-      {
-        title: "Vetted coaches",
-        body: "Every coach submits their details, a certificate or experience, and an intro video before approval.",
-      },
-      {
-        title: "Video inside the platform",
-        body: "No Zoom, nothing to install. Sessions run in your browser.",
-      },
-      {
-        title: "Secure payment, fair refunds",
-        body: "If your coach doesn't show up, or you cancel 24 hours ahead, you get your money back.",
-      },
+      { title: "All about speaking", body: "No lectures, no homework. The whole session is yours to talk." },
+      { title: "Hand-picked coaches", body: "Every coach submits their details, a certificate or experience, and an intro video before approval." },
+      { title: "You choose the price", body: "Each coach sets their own rate, so you find one that fits your budget." },
+      { title: "Your money is safe", body: "If your coach doesn't show up, or you cancel 24 hours ahead, you get your money back." },
     ],
+  },
+  trial: {
+    titleStart: "Your first session is ",
+    titleAccent: "on us.",
+    body: "A free 25 minute trial session at launch to explore the platform and check your level.",
+    cta: "Get started",
   },
   coaches: {
     title: "Are you an English coach?",
@@ -143,8 +144,7 @@ const en: Dictionary = {
   },
   soon: "Soon",
   footer: {
-    rights: "All rights reserved.",
-    tagline: "The English speaking practice platform.",
+    links: ["About", "Terms", "Privacy", "Contact"],
   },
 };
 

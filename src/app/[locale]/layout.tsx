@@ -1,19 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { IBM_Plex_Sans_Arabic, Inter } from "next/font/google";
+import { Cairo } from "next/font/google";
 import "../globals.css";
 import { dirOf, isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
-const arabic = IBM_Plex_Sans_Arabic({
-  variable: "--font-arabic",
-  subsets: ["arabic"],
-  weight: ["400", "500", "700"],
-});
-
-const latin = Inter({
-  variable: "--font-latin",
-  subsets: ["latin"],
+const cairo = Cairo({
+  variable: "--font-cairo",
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 export function generateStaticParams() {
@@ -47,7 +42,7 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} dir={dirOf(locale)}>
-      <body className={`${arabic.variable} ${latin.variable} antialiased`}>
+      <body className={`${cairo.variable} font-sans antialiased`}>
         {children}
       </body>
     </html>

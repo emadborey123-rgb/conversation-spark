@@ -2,6 +2,7 @@ import Image from "next/image";
 import { HeroProgress } from "@/components/hero-progress";
 import { HowJourney } from "@/components/how-journey";
 import { WhyOrbit } from "@/components/why-orbit";
+import { CoachPhone } from "@/components/coach-phone";
 import Link from "next/link";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -192,14 +193,45 @@ export function HomeView({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        {/* For coaches */}
+        {/* For coaches: phone with live notifications */}
         <section id="coaches" className="mx-auto max-w-7xl scroll-mt-6 px-4 pt-6 pb-20 sm:px-8">
-          <div className="glass rounded-3xl px-6 py-12 text-center sm:px-16">
-            <h2 className="text-3xl font-extrabold sm:text-4xl">{t.coaches.title}</h2>
-            <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-mist">{t.coaches.body}</p>
-            <Soon label={t.soon} className="mt-8 inline-block rounded-full border-[1.5px] border-white/55 px-7 py-3 text-lg font-bold">
-              {t.coaches.cta}
-            </Soon>
+          <div className="relative overflow-hidden rounded-[40px] border border-white/10 bg-[#070926]">
+            <div className="absolute -top-40 end-[-10%] h-[520px] w-[620px] rounded-full bg-cyan/25 blur-[120px]" />
+            <div className="absolute -bottom-40 end-[25%] h-[420px] w-[520px] rounded-full bg-violet/35 blur-[120px]" />
+            <div className="absolute inset-0 opacity-[.07]" style={{ backgroundImage: "radial-gradient(#fff 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
+
+            <div className="relative grid items-center gap-6 px-6 py-12 sm:px-14 sm:py-16 lg:grid-cols-[1.05fr_1fr]">
+              <div>
+                <span className="inline-flex items-center gap-2 rounded-full border border-cyan/40 bg-cyan/10 px-4 py-1.5 text-sm font-bold text-cyan">
+                  <i className="h-2 w-2 animate-pulse rounded-full bg-cyan shadow-[0_0_10px_#22d3ee]" />
+                  {t.coaches.badge}
+                </span>
+                <h2 className="mt-6 text-4xl leading-[1.2] font-extrabold sm:text-[52px]">
+                  {t.coaches.headline}
+                  <br />
+                  <span className="bg-linear-to-l from-cyan via-[#93c5fd] to-violet bg-clip-text text-transparent ltr:bg-linear-to-r">
+                    {t.coaches.headlineAccent}
+                  </span>
+                </h2>
+                <p className="mt-5 max-w-md text-lg leading-relaxed text-mist">{t.coaches.body}</p>
+                <Soon
+                  label={t.soon}
+                  className="mt-8 inline-flex items-center gap-3 rounded-full bg-linear-to-l from-cyan to-[#60a5fa] px-8 py-4 text-lg font-bold text-night shadow-[0_12px_40px_rgba(34,211,238,.4)]"
+                >
+                  {t.coaches.cta}
+                  <span className="grid h-7 w-7 place-items-center rounded-full bg-night/15" aria-hidden="true">{arrow}</span>
+                </Soon>
+                <div className="mt-10 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/10 pt-6">
+                  {t.coaches.stats.map((st) => (
+                    <div key={st.l}>
+                      <p className="text-3xl font-extrabold" dir="ltr">{st.n}</p>
+                      <p className="mt-1 text-sm text-haze">{st.l}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <CoachPhone p={t.coaches.phone} />
+            </div>
           </div>
         </section>
       </main>

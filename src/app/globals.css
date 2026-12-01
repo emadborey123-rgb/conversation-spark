@@ -248,3 +248,25 @@ body {
   0% { transform: translateX(-120%); }
   35%, 100% { transform: translateX(120%); }
 }
+
+/* Coach phone: floats; notifications pop in one after another and loop (9s) */
+.cp-phone { animation: cp-float 6s ease-in-out infinite; }
+@keyframes cp-float {
+  0%, 100% { translate: -50% 0; }
+  50% { translate: -50% -10px; }
+}
+.cp-toast {
+  opacity: 0;
+  animation: cp-toast 9s cubic-bezier(0.34, 1.56, 0.64, 1) infinite both;
+}
+@keyframes cp-toast {
+  0% { opacity: 0; transform: translateY(14px) scale(0.92); }
+  6%, 60% { opacity: 1; transform: none; }
+  68%, 100% { opacity: 0; transform: translateY(-8px) scale(0.96); }
+}
+.cp-row { animation: cp-row 3.6s ease-in-out infinite; }
+@keyframes cp-row {
+  0%, 100% { background-color: rgb(255 255 255 / 0.06); }
+  15% { background-color: rgb(34 211 238 / 0.16); }
+  35% { background-color: rgb(255 255 255 / 0.06); }
+}

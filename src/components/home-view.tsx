@@ -87,8 +87,8 @@ export function HomeView({ locale }: { locale: Locale }) {
 
       <main id="top" className="relative">
         {/* Hero: text first (right in Arabic, left in English), progress visual on the other side */}
-        <section className="relative lg:-mt-[88px]">
-          <div className="relative mx-auto grid max-w-7xl items-center px-4 pt-6 sm:px-8 lg:min-h-[min(56.3vw,860px)] lg:grid-cols-[46fr_54fr] lg:pt-[88px]">
+        <section className="relative">
+          <div className="relative mx-auto grid max-w-7xl items-center px-4 pt-6 sm:px-8 lg:grid-cols-[46fr_54fr] lg:pt-8 lg:pb-4">
             <div className="lg:py-10">
               <span className="inline-flex items-center gap-2.5 rounded-full border border-violet/70 bg-violet/15 py-1.5 ps-1.5 pe-4 text-sm text-[#e8e6ff]">
                 <span className="btn-spark grid h-6 w-6 place-items-center rounded-full">

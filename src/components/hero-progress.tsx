@@ -28,10 +28,8 @@ const RING = 301.6; // 2 * PI * 48
 function useCountUp() {
   const [value, setValue] = useState(0);
   useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
-    // Reduced motion: start in the past so the first frame shows the final value
-    const start = performance.now() + (reduced ? -10000 : 300);
+    const start = performance.now() + 300;
     const tick = (now: number) => {
       const t = Math.min(Math.max((now - start) / 1600, 0), 1);
       setValue(Math.round(TARGET * (1 - Math.pow(1 - t, 3))));

@@ -126,8 +126,9 @@ body {
   from { opacity: 0.6; transform: scale(1); }
   to { opacity: 0; transform: scale(2.6); }
 }
+/* Reduced motion: keep the short one-time intro (ring, line, dots), drop the
+   continuous pulse; float and mouse tilt are switched off elsewhere. */
 @media (prefers-reduced-motion: reduce) {
-  .hp-ring, .hp-line, .hp-area, .hp-dot, .hp-pulse { animation: none; }
-  .hp-pulse { opacity: 0; }
+  .hp-pulse { animation: none; opacity: 0; }
   .hp-tilt { transition: none; }
 }

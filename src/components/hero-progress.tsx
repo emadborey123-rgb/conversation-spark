@@ -9,13 +9,11 @@ const copy = {
   ar: {
     tab: "تقدّمك",
     title: "تقدّمك في الكلام",
-    sessions: "8 جلسات",
     level: "المستوى",
   },
   en: {
     tab: "Your progress",
     title: "Speaking progress",
-    sessions: "8 sessions",
     level: "Level",
   },
 };
@@ -130,8 +128,7 @@ export function HeroProgress({ locale, idPrefix }: { locale: Locale; idPrefix: s
               </span>
               <p className="text-lg font-extrabold sm:text-2xl">{c.title}</p>
             </div>
-            <p className="mt-2 text-sm text-haze sm:text-base">{c.sessions}</p>
-            <p className="mt-3 inline-flex items-center gap-3 rounded-full bg-violet/30 px-4 py-1.5 text-sm font-bold sm:text-base">
+            <p className="mt-4 inline-flex items-center gap-3 rounded-full bg-violet/30 px-4 py-1.5 text-sm font-bold sm:text-base">
               {c.level}
               <span dir="ltr" className="inline-flex items-center gap-1.5">
                 <span className="text-[#c4b5fd]">B1</span>

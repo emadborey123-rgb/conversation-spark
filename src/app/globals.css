@@ -1,6 +1,10 @@
 @import "tailwindcss";
 
 /* Conversation Spark, "Spark at night" direction */
+@theme inline {
+  --font-sans: var(--font-alexandria), var(--font-poppins), system-ui, sans-serif;
+}
+
 @theme {
   --color-night: #0a0c33;
   --color-night-2: #12154a;
@@ -12,7 +16,17 @@
   --color-mist: #d6d8f5;
   --color-haze: #b9bce6;
   --color-plum: #1a1030;
-  --font-sans: var(--font-poppins), var(--font-alexandria), system-ui, sans-serif;
+}
+
+/* Per-language font: Alexandria for Arabic pages, Poppins for English pages */
+html:lang(ar) body {
+  font-family: var(--font-alexandria), var(--font-poppins), system-ui, sans-serif;
+}
+html:lang(en) body {
+  font-family: var(--font-poppins), var(--font-alexandria), system-ui, sans-serif;
+}
+.font-arabic {
+  font-family: var(--font-alexandria), system-ui, sans-serif;
 }
 
 html {

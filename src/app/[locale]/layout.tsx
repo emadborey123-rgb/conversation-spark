@@ -5,7 +5,7 @@ import "../globals.css";
 import { dirOf, isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
-// Poppins renders Latin text; Arabic text falls through to Alexandria.
+// Arabic pages use Alexandria first, English pages use Poppins first (see globals.css).
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],

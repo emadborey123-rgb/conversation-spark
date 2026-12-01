@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { HeroProgress } from "@/components/hero-progress";
 import Link from "next/link";
-import { dirOf, type Locale } from "@/i18n/config";
+import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
 /* Small inline icons (decorative) */
@@ -87,7 +87,7 @@ export function HomeView({ locale }: { locale: Locale }) {
           <div className="flex items-center gap-2 sm:gap-3">
             <Link
               href={`/${other}`}
-              className="inline-flex items-center gap-1.5 rounded-full px-1.5 py-2 text-sm font-semibold text-mist hover:text-gold sm:px-3"
+              className={`inline-flex items-center gap-1.5 rounded-full px-1.5 py-2 text-sm font-semibold text-mist hover:text-gold sm:px-3 ${other === "ar" ? "font-arabic" : ""}`}
             >
               <svg viewBox="0 0 24 24" className="hidden h-4 w-4 sm:block" aria-hidden="true">
                 <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.8" />
@@ -106,13 +106,10 @@ export function HomeView({ locale }: { locale: Locale }) {
       </header>
 
       <main id="top" className="relative">
-        {/* Hero: ED's illustration on the left, text on the right */}
+        {/* Hero: text first (right in Arabic, left in English), progress visual on the other side */}
         <section className="relative lg:-mt-[88px]">
-          <div dir="ltr" className="relative mx-auto grid max-w-7xl items-center px-4 pt-6 sm:px-8 lg:min-h-[min(56.3vw,860px)] lg:grid-cols-[54fr_46fr] lg:pt-[88px]">
-            <div className="hidden lg:block lg:pe-12">
-              <HeroProgress locale={locale} idPrefix="hp-lg" />
-            </div>
-            <div dir={dirOf(locale)} className="lg:py-10">
+          <div className="relative mx-auto grid max-w-7xl items-center px-4 pt-6 sm:px-8 lg:min-h-[min(56.3vw,860px)] lg:grid-cols-[46fr_54fr] lg:pt-[88px]">
+            <div className="lg:py-10">
               <span className="inline-flex items-center gap-2.5 rounded-full border border-violet/70 bg-violet/15 py-1.5 ps-1.5 pe-4 text-sm text-[#e8e6ff]">
                 <span className="btn-spark grid h-6 w-6 place-items-center rounded-full">
                   <Bolt className="h-3.5 w-3.5" />
@@ -162,8 +159,11 @@ export function HomeView({ locale }: { locale: Locale }) {
                 ))}
               </div>
             </div>
+            <div className="hidden lg:block lg:ps-12">
+              <HeroProgress locale={locale} idPrefix="hp-lg" />
+            </div>
           </div>
-          {/* Phones: same illustration below the text */}
+          {/* Phones: progress visual below the text */}
           <div className="mx-auto mt-12 w-full max-w-xl px-4 lg:hidden">
             <HeroProgress locale={locale} idPrefix="hp-sm" />
           </div>

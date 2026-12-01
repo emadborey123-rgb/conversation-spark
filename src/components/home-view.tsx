@@ -206,7 +206,7 @@ export function HomeView({ locale }: { locale: Locale }) {
                   <i className="h-2 w-2 animate-pulse rounded-full bg-cyan shadow-[0_0_10px_#22d3ee]" />
                   {t.coaches.badge}
                 </span>
-                <h2 className="mt-6 text-4xl leading-[1.2] font-extrabold sm:text-[52px]">
+                <h2 className="mt-6 text-4xl leading-[1.5] font-extrabold sm:text-[52px]">
                   {t.coaches.headline}
                   <br />
                   <span className="bg-linear-to-l from-cyan via-[#93c5fd] to-violet bg-clip-text text-transparent ltr:bg-linear-to-r">

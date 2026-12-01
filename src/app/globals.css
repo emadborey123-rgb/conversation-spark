@@ -118,3 +118,22 @@ body {
   from { opacity: 0.6; transform: scale(1); }
   to { opacity: 0; transform: scale(2.6); }
 }
+
+/* How-it-works journey: line draws and steps rise in when scrolled into view */
+.hj-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.6s ease-in-out 0.3s;
+}
+.hj-shown .hj-draw {
+  stroke-dashoffset: 0;
+}
+.hj-step {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hj-shown .hj-step {
+  opacity: 1;
+  transform: none;
+}

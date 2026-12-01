@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { HeroProgress } from "@/components/hero-progress";
+import { HowJourney } from "@/components/how-journey";
 import Link from "next/link";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -15,11 +16,6 @@ const Bolt = ({ className = "" }: { className?: string }) => (
 
 
 
-const stepBadges = [
-  "btn-spark",
-  "bg-linear-to-br from-violet to-magenta text-white",
-  "bg-cyan text-night",
-];
 
 const whyAccents = ["from-flame to-gold", "from-violet to-magenta", "from-cyan to-violet", "from-magenta to-flame"];
 
@@ -142,21 +138,7 @@ export function HomeView({ locale }: { locale: Locale }) {
 
 
         {/* How it works */}
-        <section id="how" className="mx-auto max-w-7xl scroll-mt-6 px-4 py-16 sm:px-8 lg:py-20">
-          <h2 className="text-3xl font-extrabold sm:text-4xl">{t.how.title}</h2>
-          <p className="mt-2 text-haze">{t.how.subtitle}</p>
-          <ol className="mt-10 grid gap-6 md:grid-cols-3">
-            {t.how.steps.map((step, i) => (
-              <li key={step.title} className="glass rounded-3xl p-7">
-                <span className={`mb-5 grid h-13 w-13 place-items-center rounded-2xl rounded-es-sm text-2xl font-extrabold ${stepBadges[i]}`}>
-                  {i + 1}
-                </span>
-                <h3 className="text-xl font-bold sm:text-2xl">{step.title}</h3>
-                <p className="mt-2 leading-relaxed text-haze">{step.body}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
+<HowJourney locale={locale} title={t.how.title} subtitle={t.how.subtitle} steps={t.how.steps} />
 
         {/* Why us */}
         <section id="why" className="relative mx-auto max-w-7xl scroll-mt-6 px-4 pb-16 sm:px-8 lg:pb-20">

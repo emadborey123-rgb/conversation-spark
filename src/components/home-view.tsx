@@ -106,7 +106,7 @@ export function HomeView({ locale }: { locale: Locale }) {
                   </svg>
                 </span>
               </h1>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-mist sm:text-xl">
+              <p className="mt-9 max-w-xl text-lg leading-relaxed text-mist sm:text-xl">
                 {t.hero.leadStart}
                 <b className="text-gold">{t.hero.leadBold}</b>
                 {t.hero.leadEnd}

@@ -24,7 +24,7 @@ const Person = ({ className = "" }: { className?: string }) => (
 
 function CoachMini({ c }: { c: Copy }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-night-2/90 p-4">
+    <div className="hj-card rounded-2xl border border-white/10 bg-night-2/90 p-4">
       <div className="flex items-center gap-3">
         <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-linear-to-br from-violet to-magenta">
           <Person className="h-5 w-5" />
@@ -36,7 +36,7 @@ function CoachMini({ c }: { c: Copy }) {
         <span className="rounded-full bg-gold/15 px-3 py-1 text-xs font-bold whitespace-nowrap text-gold">{c.price}</span>
       </div>
       <div className="mt-3 grid h-20 place-items-center rounded-xl bg-linear-to-br from-violet/40 to-cyan/20">
-        <span className="grid h-10 w-10 place-items-center rounded-full bg-white/90">
+        <span className="grid h-10 w-10 place-items-center rounded-full bg-white/90 hj-play">
           <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
             <path d="M8 5l11 7-11 7z" fill="#0a0c33" />
           </svg>
@@ -53,12 +53,12 @@ function CoachMini({ c }: { c: Copy }) {
 
 function CalendarMini({ c }: { c: Copy }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-night-2/90 p-4">
+    <div className="hj-card rounded-2xl border border-white/10 bg-night-2/90 p-4">
       <div className="grid grid-cols-7 gap-1.5 text-center text-xs text-haze" dir="ltr">
         {Array.from({ length: 14 }, (_, i) => (
           <span
             key={i}
-            className={`rounded-md py-1.5 ${i === 9 ? "btn-spark font-bold" : i % 3 === 0 ? "bg-white/5 text-white/30" : "bg-white/10"}`}
+            className={`rounded-md py-1.5 ${i === 9 ? "btn-spark hj-day font-bold" : i % 3 === 0 ? "bg-white/5 text-white/30" : "bg-white/10"}`}
           >
             {i + 1}
           </span>
@@ -75,7 +75,7 @@ function CalendarMini({ c }: { c: Copy }) {
 
 function VideoMini({ c }: { c: Copy }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-night-2/90 p-4">
+    <div className="hj-card rounded-2xl border border-white/10 bg-night-2/90 p-4">
       <div className="relative grid h-24 grid-cols-2 gap-2">
         {["from-violet/60", "from-flame/50"].map((g) => (
           <div key={g} className={`grid place-items-center rounded-xl bg-linear-to-b to-night-2 ${g}`}>
@@ -183,16 +183,18 @@ export function HowJourney({ locale, title, subtitle, steps }: { locale: Locale;
           {steps.map((s, i) => {
             const V = visuals[i];
             return (
-              <li key={s.title} className="hj-step flex flex-col items-center text-center" style={{ transitionDelay: `${0.15 + i * 0.45}s` }}>
+              <li key={s.title} className="hj-step hj-item flex flex-col items-center text-center"
+                style={{ transitionDelay: `${0.15 + i * 0.45}s`, ["--d" as string]: `${0.3 + i * 0.8}s` }}
+              >
                 <span
-                  className={`grid h-14 w-14 place-items-center rounded-full text-2xl font-extrabold shadow-[0_0_30px_rgba(124,77,255,.5)] ring-4 ring-night ${badges[i]}`}
+                  className={`hj-badge grid h-14 w-14 place-items-center rounded-full text-2xl font-extrabold shadow-[0_0_30px_rgba(124,77,255,.5)] ring-4 ring-night ${badges[i]}`}
                 >
                   {i + 1}
                 </span>
                 <div className="mt-8 flex w-full max-w-[320px] items-center text-start md:h-[175px] [&>*]:w-full" aria-hidden="true">
                   <V c={c} />
                 </div>
-                <h3 className="mt-6 text-2xl font-bold">{s.title}</h3>
+                <h3 className="mt-6 text-2xl font-bold transition-colors duration-300 [.hj-item:hover_&]:text-gold">{s.title}</h3>
                 <p className="mt-2 max-w-xs leading-relaxed text-haze">{s.body}</p>
               </li>
             );

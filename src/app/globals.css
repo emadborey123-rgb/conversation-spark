@@ -119,15 +119,8 @@ body {
   to { opacity: 0; transform: scale(2.6); }
 }
 
-/* How-it-works journey: line draws and steps rise in when scrolled into view */
-.hj-draw {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset 1.6s ease-in-out 0.3s;
-}
-.hj-shown .hj-draw {
-  stroke-dashoffset: 0;
-}
+/* How-it-works journey: steps rise in once, then the line and step highlights
+   loop every 6s; each step reacts on hover. Always on (ED's choice). */
 .hj-step {
   opacity: 0;
   transform: translateY(28px);
@@ -136,4 +129,52 @@ body {
 .hj-shown .hj-step {
   opacity: 1;
   transform: none;
+}
+.hj-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.hj-shown .hj-draw {
+  animation: hj-line 6s ease-in-out 0.3s infinite;
+}
+@keyframes hj-line {
+  0% { stroke-dashoffset: 1; opacity: 1; }
+  35% { stroke-dashoffset: 0; opacity: 1; }
+  85% { stroke-dashoffset: 0; opacity: 1; }
+  95% { stroke-dashoffset: 0; opacity: 0; }
+  100% { stroke-dashoffset: 1; opacity: 0; }
+}
+.hj-shown .hj-badge {
+  animation: hj-ping 6s ease-out var(--d, 0s) infinite;
+}
+@keyframes hj-ping {
+  0%, 18%, 100% { box-shadow: 0 0 30px rgb(124 77 255 / 0.5), 0 0 0 4px var(--color-night); }
+  6% { box-shadow: 0 0 45px rgb(253 186 44 / 0.8), 0 0 0 12px rgb(253 186 44 / 0.25); }
+}
+.hj-shown .hj-card {
+  animation: hj-glow 6s ease-out var(--d, 0s) infinite;
+}
+@keyframes hj-glow {
+  0%, 22%, 100% { box-shadow: 0 0 0 rgb(124 77 255 / 0); }
+  8% { box-shadow: 0 0 40px rgb(124 77 255 / 0.55); }
+}
+/* Hover */
+.hj-card, .hj-badge, .hj-play {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s;
+}
+.hj-item:hover .hj-card {
+  transform: translateY(-10px) scale(1.04);
+  border-color: rgb(253 186 44 / 0.6);
+}
+.hj-item:hover .hj-badge {
+  transform: scale(1.15) rotate(-10deg);
+}
+.hj-item:hover .hj-play {
+  transform: scale(1.25);
+}
+.hj-item:hover .hj-day {
+  animation: hj-blink 0.9s ease-in-out infinite;
+}
+@keyframes hj-blink {
+  50% { transform: scale(1.18); }
 }

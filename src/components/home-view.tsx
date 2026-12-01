@@ -3,7 +3,7 @@ import { HeroProgress } from "@/components/hero-progress";
 import { HowJourney } from "@/components/how-journey";
 import { WhyOrbit } from "@/components/why-orbit";
 import { CoachPhone } from "@/components/coach-phone";
-import { MeetProfile } from "@/components/meet-profile";
+import { CoachFinder } from "@/components/coach-finder";
 import Link from "next/link";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -145,8 +145,8 @@ export function HomeView({ locale }: { locale: Locale }) {
         {/* Why us */}
         <WhyOrbit locale={locale} title={t.why.title} subtitle={t.why.subtitle} items={t.why.items} />
 
-        {/* Meet your coach (illustrative profile) */}
-        <MeetProfile locale={locale} />
+        {/* Find the right coach (working filter demo) */}
+        <CoachFinder locale={locale} />
 
         {/* Free trial: launch-gift ticket */}
         <section className="mx-auto max-w-7xl px-4 pb-10 sm:px-8">

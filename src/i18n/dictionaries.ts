@@ -26,7 +26,7 @@ const ar = {
     secondary: "شوف إزاي بتشتغل",
     soonNote: "قريباً: التسجيل بيفتح مع الإطلاق.",
     ticks: ["مدربين\nموثّقين", "احجز\nعلى وقتك", "فيديو جوه\nالمنصة", "إلغاء مجاني\nقبل 24 ساعة"],
-    chips: ["محادثة حقيقية", "25 أو 50 دقيقة", "كل المستويات"],
+    imageAlt: "متعلم بيتكلم إنجليزي مع مدربه في جلسة فيديو على المنصة",
   },
   how: {
     title: "إزاي بتشتغل الجلسات",
@@ -101,7 +101,7 @@ const en: Dictionary = {
     secondary: "See how it works",
     soonNote: "Coming soon: sign-up opens at launch.",
     ticks: ["Vetted\ncoaches", "Book on\nyour time", "Video inside\nthe platform", "Free cancellation\n24h ahead"],
-    chips: ["Real conversation", "25 or 50 minutes", "All levels"],
+    imageAlt: "A learner speaking English with their coach in a video session on the platform",
   },
   how: {
     title: "How sessions work",

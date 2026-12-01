@@ -11,13 +11,6 @@ const Bolt = ({ className = "" }: { className?: string }) => (
   </svg>
 );
 
-const Check = () => (
-  <span className="grid h-5 w-5 place-items-center rounded-full bg-green-500" aria-hidden="true">
-    <svg viewBox="0 0 24 24" className="h-3 w-3">
-      <path d="M4 12 L10 18 L20 6" stroke="#fff" strokeWidth="3.5" fill="none" />
-    </svg>
-  </span>
-);
 
 const tickIcons = [
   // vetted
@@ -40,10 +33,12 @@ const tickIcons = [
   </svg>,
 ];
 
-const chipIcons = [
-  { bg: "bg-blue-600", path: <path d="M12 2a4 4 0 0 1 4 4v5a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4Zm-7 9c0 4 3 7 7 7s7-3 7-7M12 18v4" stroke="#fff" strokeWidth="2" fill="none" /> },
-  { bg: "bg-linear-to-br from-violet to-magenta", path: <path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm0-12v4l3 2M9 2h6" stroke="#fff" strokeWidth="2.2" fill="none" /> },
-  { bg: "bg-cyan-700", path: <path d="M3 9 L12 4 L21 9 L12 14Z M7 11 V16 C9 18 15 18 17 16 V11" fill="#fff" /> },
+
+// Value messages floating around the hero image (kept in English by design)
+const valueChips = [
+  { label: "Guided Conversations", pos: "right-0 top-[66%]" },
+  { label: "Real Human Coaches", pos: "right-[4%] top-[80%]" },
+  { label: "Speak with Confidence", pos: "left-[4%] top-[91%]" },
 ];
 
 const stepBadges = [
@@ -120,7 +115,7 @@ export default async function HomePage({
 
       <main id="top" className="relative">
         {/* Hero */}
-        <section className="mx-auto grid max-w-7xl items-center gap-10 px-4 pt-6 sm:px-8 lg:grid-cols-[1fr_480px] lg:pt-10">
+        <section className="mx-auto grid max-w-7xl items-center gap-10 px-4 pt-6 sm:px-8 lg:grid-cols-[1fr_560px] lg:pt-10">
           <div>
             <span className="inline-flex items-center gap-2.5 rounded-full border border-violet/70 bg-violet/15 py-1.5 ps-1.5 pe-4 text-sm text-[#e8e6ff]">
               <span className="btn-spark grid h-6 w-6 place-items-center rounded-full">
@@ -167,43 +162,33 @@ export default async function HomePage({
             </div>
           </div>
 
-          {/* Hero stage: glowing logo symbol */}
-          <div className="relative mx-auto h-[400px] w-full max-w-[480px] sm:h-[500px]">
-            <div
-              className="absolute inset-[6%] rounded-full"
-              style={{
-                background:
-                  "radial-gradient(circle, rgba(124,77,255,.9) 0%, rgba(224,57,154,.55) 55%, rgba(245,124,31,0) 100%)",
-              }}
-            />
+          {/* Hero stage: learner and coach in a live session */}
+          <div className="relative mx-auto w-full max-w-[560px]">
             <Image
-              src="/symbol.svg"
-              alt=""
-              width={410}
-              height={390}
-              className="animate-float absolute top-[14%] left-1/2 w-[72%] -translate-x-1/2 drop-shadow-[0_30px_40px_rgba(0,0,0,.45)]"
+              src="/hero-session.webp"
+              alt={t.hero.imageAlt}
+              width={900}
+              height={901}
+              sizes="(min-width: 1024px) 560px, 100vw"
+              className="h-auto w-full"
+              style={{
+                maskImage: "radial-gradient(closest-side at 50% 52%, #000 88%, transparent 100%)",
+                WebkitMaskImage: "radial-gradient(closest-side at 50% 52%, #000 88%, transparent 100%)",
+              }}
               priority
             />
-            <div
-              dir="ltr"
-              className="btn-spark absolute start-0 top-0 -rotate-6 rounded-[28px] rounded-bl-md px-5 py-3 text-start text-xl leading-tight font-extrabold sm:text-2xl"
-            >
-              Speak.
-              <br />
-              Spark. Shine.
-            </div>
-            {t.hero.chips.map((chip, i) => (
+            {valueChips.map((chip) => (
               <div
-                key={chip}
-                className={`glass absolute flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-bold whitespace-nowrap backdrop-blur-md sm:text-base ${
-                  ["end-0 top-[48%]", "end-[8%] top-[72%]", "start-0 top-[88%] sm:top-[86%]"][i]
-                }`}
+                key={chip.label}
+                dir="ltr"
+                className={`glass absolute flex items-center gap-2 rounded-2xl bg-night/40 px-3 py-2 text-xs font-bold whitespace-nowrap shadow-lg shadow-black/30 backdrop-blur-md sm:gap-2.5 sm:px-4 sm:py-2.5 sm:text-[15px] ${chip.pos}`}
               >
-                <span className={`grid h-9 w-9 place-items-center rounded-full ${chipIcons[i].bg}`}>
-                  <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">{chipIcons[i].path}</svg>
+                <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-green-500 sm:h-6 sm:w-6" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" className="h-3 w-3 sm:h-3.5 sm:w-3.5">
+                    <path d="M4 12 L10 18 L20 6" stroke="#fff" strokeWidth="3.5" fill="none" />
+                  </svg>
                 </span>
-                {chip}
-                <Check />
+                {chip.label}
               </div>
             ))}
           </div>

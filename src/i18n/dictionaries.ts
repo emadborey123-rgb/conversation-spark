@@ -57,6 +57,10 @@ const ar = {
     titleAccent: "علينا.",
     body: "جلسة تجريبية مجانية 25 دقيقة عند الإطلاق، تتعرف فيها على المنصة وتختبر مستواك.",
     cta: "ابدأ دلوقتي",
+    badge: "هدية الإطلاق",
+    ticket: "جلسة مجانية",
+    currency: "ج.م",
+    minutes: "دقيقة",
   },
   coaches: {
     title: "إنت مدرب إنجليزي؟",
@@ -128,6 +132,10 @@ const en: Dictionary = {
     titleAccent: "on us.",
     body: "A free 25 minute trial session at launch to explore the platform and check your level.",
     cta: "Get started",
+    badge: "Launch gift",
+    ticket: "Free session",
+    currency: "EGP",
+    minutes: "min",
   },
   coaches: {
     title: "Are you an English coach?",

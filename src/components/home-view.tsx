@@ -143,25 +143,52 @@ export function HomeView({ locale }: { locale: Locale }) {
         {/* Why us */}
         <WhyOrbit locale={locale} title={t.why.title} subtitle={t.why.subtitle} items={t.why.items} />
 
-        {/* Free trial */}
+        {/* Free trial: launch-gift ticket */}
         <section className="mx-auto max-w-7xl px-4 pb-10 sm:px-8">
-          <div
-            className="glass flex flex-col items-start justify-between gap-6 overflow-hidden rounded-3xl p-8 sm:p-12 md:flex-row md:items-center"
-            style={{
-              background:
-                "linear-gradient(120deg, rgba(124,77,255,.35), rgba(224,57,154,.25) 50%, rgba(245,124,31,.3))",
-            }}
-          >
-            <div>
-              <h2 className="text-3xl font-extrabold sm:text-4xl">
+          <div className="relative grid items-center gap-12 overflow-hidden rounded-[36px] border border-white/10 bg-linear-to-br from-violet/30 via-night-2 to-magenta/20 p-8 sm:p-12 lg:grid-cols-[1fr_auto]">
+            <div className="glow -start-20 -top-20 h-80 w-80 bg-flame opacity-30" />
+            <div className="relative">
+              <span className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-gold/10 px-4 py-1.5 text-sm font-bold text-gold">
+                <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
+                  <rect x="3" y="9" width="18" height="4" rx="1" fill="currentColor" />
+                  <path d="M5 13h14v8H5zM12 9v12" fill="none" stroke="currentColor" strokeWidth="2" />
+                  <path d="M12 9C10 4 6 5 7 7.5S12 9 12 9Zm0 0c2-5 6-4 5-1.5S12 9 12 9Z" fill="none" stroke="currentColor" strokeWidth="1.8" />
+                </svg>
+                {t.trial.badge}
+              </span>
+              <h2 className="mt-5 text-4xl font-extrabold sm:text-5xl">
                 {t.trial.titleStart}
                 <span className="text-spark">{t.trial.titleAccent}</span>
               </h2>
-              <p className="mt-3 max-w-xl text-lg text-mist">{t.trial.body}</p>
+              <p className="mt-4 max-w-lg text-lg leading-relaxed text-mist">{t.trial.body}</p>
+              <Soon label={t.soon} className="btn-spark mt-8 inline-flex items-center gap-2 rounded-full px-8 py-4 text-lg font-bold">
+                {t.trial.cta} <span aria-hidden="true">{arrow}</span>
+              </Soon>
             </div>
-            <Soon label={t.soon} className="btn-spark inline-flex shrink-0 items-center gap-2 rounded-full px-7 py-3.5 text-lg font-bold">
-              {t.trial.cta} <span aria-hidden="true">{arrow}</span>
-            </Soon>
+
+            {/* Ticket */}
+            <div className="tk-wrap relative mx-auto w-full max-w-[400px] lg:me-6" aria-hidden="true">
+              <div className="tk relative">
+                <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-3xl bg-flame/30 blur-xl" />
+                <div className="tk-shine relative flex overflow-hidden rounded-3xl bg-linear-to-br from-gold to-flame text-plum shadow-2xl">
+                  <div className="min-w-0 flex-1 p-5 sm:p-7">
+                    <p className="text-[10px] font-bold tracking-wider whitespace-nowrap opacity-70 sm:text-sm" dir="ltr">CONVERSATION SPARK</p>
+                    <p className="mt-2 text-xl font-extrabold whitespace-nowrap sm:text-3xl">{t.trial.ticket}</p>
+                    <div className="mt-4 flex items-end gap-2.5">
+                      <span className="text-6xl leading-none font-extrabold">0</span>
+                      <span className="pb-1 text-lg font-bold">{t.trial.currency}</span>
+                      <span className="pb-1.5 text-lg font-bold line-through opacity-50">75</span>
+                    </div>
+                  </div>
+                  <div className="relative flex w-20 flex-col items-center justify-center border-s-[3px] border-dashed border-plum/30 p-4 text-center sm:w-28">
+                    <span className="absolute -top-4 -start-4 h-8 w-8 rounded-full bg-night-2" />
+                    <span className="absolute -bottom-4 -start-4 h-8 w-8 rounded-full bg-night-2" />
+                    <span className="text-4xl leading-none font-extrabold">25</span>
+                    <span className="mt-1 text-sm font-bold">{t.trial.minutes}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 

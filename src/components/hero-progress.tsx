@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import type { Locale } from "@/i18n/config";
 
 /* Hero visual: a learner's progress dashboard, built entirely in code. */
@@ -24,28 +24,51 @@ const points = [22, 32, 30, 44, 49, 56, 63, 80];
 const TARGET = 78;
 const RING = 301.6; // 2 * PI * 48
 
-/* Counts 0 → TARGET in step with the ring's CSS animation (delay .3s, 1.6s). */
-function useCountUp() {
-  const [value, setValue] = useState(0);
-  useEffect(() => {
-    let raf = 0;
-    const start = performance.now() + 300;
-    const tick = (now: number) => {
-      const t = Math.min(Math.max((now - start) / 1600, 0), 1);
-      setValue(Math.round(TARGET * (1 - Math.pow(1 - t, 3))));
-      if (t < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, []);
-  return value;
+/* Looping intro: the ring fills and counts up, the chart line draws itself,
+   then everything rewinds and plays again. Driven from one rAF loop. */
+const CYCLE = 7000; // ms per loop
+const DRAW = 1800; // fill / draw time
+const HOLD_END = 6000; // start rewinding here
+const REWIND = 700;
+
+const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+const easeIn = (t: number) => t * t * t;
+
+function progressAt(ms: number) {
+  const t = ms % CYCLE;
+  if (t < DRAW) return easeOut(t / DRAW);
+  if (t < HOLD_END) return 1;
+  if (t < HOLD_END + REWIND) return 1 - easeIn((t - HOLD_END) / REWIND);
+  return 0;
 }
 
 export function HeroProgress({ locale, idPrefix }: { locale: Locale; idPrefix: string }) {
   const c = copy[locale];
   const dir = locale === "ar" ? "rtl" : "ltr";
   const line = points.map((v, i) => `${i === 0 ? "M" : "L"}${14 + i * 39},${110 - v}`).join(" ");
-  const pct = useCountUp();
+  const arcRef = useRef<SVGCircleElement>(null);
+  const numRef = useRef<HTMLSpanElement>(null);
+  const lineRef = useRef<SVGPathElement>(null);
+  const areaRef = useRef<SVGPathElement>(null);
+  const dotsRef = useRef<SVGGElement>(null);
+
+  /* Animation loop */
+  useEffect(() => {
+    let raf = 0;
+    const start = performance.now() + 300;
+    const dots = Array.from(dotsRef.current?.querySelectorAll<SVGElement>("[data-dot]") ?? []);
+    const tick = (now: number) => {
+      const e = now < start ? 0 : progressAt(now - start);
+      arcRef.current?.setAttribute("stroke-dashoffset", String(RING * (1 - (TARGET / 100) * e)));
+      if (numRef.current) numRef.current.textContent = `${Math.round(TARGET * e)}%`;
+      lineRef.current?.setAttribute("stroke-dashoffset", String(1 - e));
+      if (areaRef.current) areaRef.current.style.opacity = String(Math.max(0, (e - 0.6) / 0.4));
+      dots.forEach((d, i) => d.classList.toggle("hp-on", e > 0 && e >= i / (dots.length - 1) - 0.001));
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, []);
   const rootRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const tilesRef = useRef<HTMLDivElement>(null);
@@ -55,12 +78,11 @@ export function HeroProgress({ locale, idPrefix }: { locale: Locale; idPrefix: s
     const root = rootRef.current;
     if (!root) return;
     if (!window.matchMedia("(pointer: fine)").matches) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
     const apply = (x: number, y: number) => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        if (cardRef.current) cardRef.current.style.transform = `perspective(1000px) rotateX(${-y * 9}deg) rotateY(${x * 11}deg)`;
+        if (cardRef.current) cardRef.current.style.transform = `perspective(1000px) rotateX(${-y * 12}deg) rotateY(${x * 14}deg)`;
         if (tilesRef.current) tilesRef.current.style.transform = `translate3d(${-x * 26}px, ${-y * 22}px, 0)`;
       });
     };
@@ -87,7 +109,7 @@ export function HeroProgress({ locale, idPrefix }: { locale: Locale; idPrefix: s
       </div>
 
       {/* Progress card: floats gently, tilts with the mouse */}
-      <div className="animate-float relative">
+      <div className="hp-float relative">
       <div ref={cardRef} className="hp-tilt relative mt-6 ms-0 rounded-[30px] border border-violet/60 bg-night-2/80 p-5 shadow-[0_0_40px_rgba(124,77,255,.35)] backdrop-blur-xl sm:p-7">
         <span className="absolute -top-5 end-6 flex items-center gap-2 rounded-2xl border border-white/15 bg-night-2 px-4 py-2 text-sm font-bold shadow-lg shadow-black/30">
           {c.tab}
@@ -128,9 +150,9 @@ export function HeroProgress({ locale, idPrefix }: { locale: Locale; idPrefix: s
                 </linearGradient>
               </defs>
               <circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,.1)" strokeWidth="12" />
-              <circle cx="60" cy="60" r="48" fill="none" stroke={`url(#${idPrefix}-ring)`} strokeWidth="12" strokeLinecap="round" strokeDasharray={RING} strokeDashoffset={RING * (1 - TARGET / 100)} className="hp-ring" />
+              <circle cx="60" cy="60" r="48" fill="none" stroke={`url(#${idPrefix}-ring)`} strokeWidth="12" strokeLinecap="round" strokeDasharray={RING} strokeDashoffset={RING} ref={arcRef} />
             </svg>
-            <span className="absolute inset-0 grid place-items-center text-3xl font-extrabold sm:text-4xl" dir="ltr">{pct}%</span>
+            <span className="absolute inset-0 grid place-items-center text-3xl font-extrabold sm:text-4xl" dir="ltr" ref={numRef}>0%</span>
           </div>
 
         </div>
@@ -143,18 +165,20 @@ export function HeroProgress({ locale, idPrefix }: { locale: Locale; idPrefix: s
               <stop offset="1" stopColor="#22D3EE" stopOpacity="0" />
             </linearGradient>
           </defs>
-          <path d={`${line} L${14 + 7 * 39},118 L14,118Z`} fill={`url(#${idPrefix}-area)`} className="hp-area" />
-          <path d={line} pathLength={1} strokeDasharray="1" className="hp-line" fill="none" stroke="#22D3EE" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d={`${line} L${14 + 7 * 39},118 L14,118Z`} fill={`url(#${idPrefix}-area)`} ref={areaRef} style={{ opacity: 0 }} />
+          <path d={line} pathLength={1} strokeDasharray="1" strokeDashoffset="1" ref={lineRef} fill="none" stroke="#22D3EE" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+          <g ref={dotsRef}>
           {points.map((v, i) =>
             i === points.length - 1 ? (
-              <g key={i}>
+              <g key={i} className="hp-dot" data-dot="">
                 <circle cx={14 + i * 39} cy={110 - v} r="7" fill="#FDBA2C" className="hp-pulse" />
-                <circle cx={14 + i * 39} cy={110 - v} r="7" fill="#FDBA2C" className="hp-dot" style={{ animationDelay: `${0.5 + i * 0.2}s` }} />
+                <circle cx={14 + i * 39} cy={110 - v} r="7" fill="#FDBA2C" />
               </g>
             ) : (
-              <circle key={i} cx={14 + i * 39} cy={110 - v} r="4" fill="#22D3EE" className="hp-dot" style={{ animationDelay: `${0.5 + i * 0.2}s` }} />
+              <circle key={i} cx={14 + i * 39} cy={110 - v} r="4" fill="#22D3EE" className="hp-dot" data-dot="" />
             ),
           )}
+          </g>
         </svg>
       </div>
       </div>

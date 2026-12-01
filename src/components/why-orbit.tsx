@@ -35,15 +35,21 @@ const ends = [
 ];
 const lineD = (i: number) => `M${CENTER[0]} ${CENTER[1]} L${ends[i][0]} ${ends[i][1]}`;
 
-const REVEAL_STEP = 0.9; // s between cards in the reveal
-const SEG = 2200; // ms per card in the spark loop
+/* Timeline (ms) */
+const STEP = 800; // between cards in the reveal
+const CARD_LAG = 450; // card appears this long after its line starts drawing
+const SPARK_AT = 3 * STEP + CARD_LAG + 700; // spark starts once all four are in
+const SEG = 1800; // per card while the spark goes round
 const TRAVEL = 0.45; // share of a segment the spark spends travelling
+const HIDE_AT = SPARK_AT + 4 * SEG + 1200; // everything fades out
+const CYCLE = HIDE_AT + 1400; // then a short pause and it starts again
 
 export function WhyOrbit({ locale, title, subtitle, items }: { locale: Locale; title: string; subtitle: string; items: Item[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const sparkRef = useRef<SVGGElement>(null);
   const coreRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const lineRefs = useRef<(SVGPathElement | null)[]>([]);
   const [shown, setShown] = useState(false);
   const [hot, setHot] = useState<number | null>(null);
 
@@ -63,25 +69,38 @@ export function WhyOrbit({ locale, title, subtitle, items }: { locale: Locale; t
     return () => io.disconnect();
   }, []);
 
-  /* Spark loop, starts once the reveal has finished */
+  /* One timeline, looping forever once the section has been seen:
+     reveal (line, then card, one by one) → spark goes round once → all fade
+     out → pause → again. On phones the cards stay visible; only the spark
+     highlight loops, so the text is always readable. */
   useEffect(() => {
     if (!shown) return;
+    const desktop = window.matchMedia("(min-width: 768px)").matches;
     let raf = 0;
-    const start = performance.now() + (REVEAL_STEP * 4 + 0.6) * 1000;
+    const t0 = performance.now();
     let lastSeg = -1;
     const tick = (now: number) => {
+      const t = (now - t0) % CYCLE;
       const spark = sparkRef.current;
-      if (now >= start && spark) {
-        const elapsed = now - start;
-        const seg = Math.floor(elapsed / SEG) % 4;
-        const p = (elapsed % SEG) / SEG;
-        if (seg !== lastSeg) {
-          lastSeg = seg;
+      for (let i = 0; i < 4; i++) {
+        const lineOn = t >= i * STEP && t < HIDE_AT + (3 - i) * 120;
+        const cardOn = !desktop || (t >= i * STEP + CARD_LAG && t < HIDE_AT + (3 - i) * 120);
+        lineRefs.current[i]?.classList.toggle("on", lineOn);
+        cardRefs.current[i]?.classList.toggle("on", cardOn);
+      }
+      const st = t - SPARK_AT;
+      const seg = st >= 0 && st < SEG * 4 ? Math.floor(st / SEG) : -1;
+      const p = seg >= 0 ? (st % SEG) / SEG : 0;
+      if (seg !== lastSeg) {
+        lastSeg = seg;
+        if (seg >= 0) {
           coreRef.current?.classList.remove("wo-beat");
           void coreRef.current?.offsetWidth; // restart the CSS animation
           coreRef.current?.classList.add("wo-beat");
         }
-        if (p < TRAVEL) {
+      }
+      if (spark) {
+        if (seg >= 0 && p < TRAVEL) {
           const k = p / TRAVEL;
           const e = k * k * (3 - 2 * k);
           const [ex, ey] = ends[seg];
@@ -90,8 +109,8 @@ export function WhyOrbit({ locale, title, subtitle, items }: { locale: Locale; t
         } else {
           spark.style.opacity = "0";
         }
-        cardRefs.current.forEach((c, i) => c?.classList.toggle("wo-hit", i === seg && p >= TRAVEL * 0.9 && p < 0.9));
       }
+      cardRefs.current.forEach((c, i) => c?.classList.toggle("wo-hit", i === seg && p >= TRAVEL * 0.9 && p < 0.9));
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -124,7 +143,13 @@ export function WhyOrbit({ locale, title, subtitle, items }: { locale: Locale; t
           {ends.map((_, i) => (
             <g key={i}>
               <mask id={`wo-m${i}`} maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="560">
-                <path d={lineD(i)} className="wo-draw" pathLength={1} style={{ transitionDelay: `${i * REVEAL_STEP}s` }} stroke="#fff" strokeWidth="14" fill="none" />
+                <path
+                  ref={(el) => {
+                    lineRefs.current[i] = el;
+                  }}
+                  d={lineD(i)}
+                  className="wo-draw"
+                  pathLength={1} stroke="#fff" strokeWidth="14" fill="none" />
               </mask>
               <path
                 d={lineD(i)}
@@ -167,7 +192,6 @@ export function WhyOrbit({ locale, title, subtitle, items }: { locale: Locale; t
               onMouseEnter={() => setHot(i)}
               onMouseLeave={() => setHot(null)}
               className={`wo-card relative rounded-3xl border border-white/15 bg-night-2 p-6 md:absolute md:w-[34%] ${cardPos[i]}`}
-              style={{ animationDelay: `${i * REVEAL_STEP + 0.45}s` }}
             >
               <div className="flex items-center gap-3">
                 <span className={`wo-icon grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-linear-to-br ${accents[i]}`}>{icons[i]}</span>

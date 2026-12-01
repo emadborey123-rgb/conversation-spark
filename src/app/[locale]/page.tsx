@@ -110,14 +110,26 @@ export default async function HomePage({
       <main id="top" className="relative">
         {/* Hero: ED's banner image, used exactly as supplied */}
         <section className="relative lg:-mt-[88px]">
-          <Image
-            src="/hero-banner.webp"
-            alt={t.hero.imageAlt}
-            fill
-            sizes="100vw"
-            className="hidden object-cover object-left lg:block"
-            priority
-          />
+          <div
+            className="absolute bottom-0 left-0 hidden aspect-[1672/941] h-[88%] lg:block"
+            style={{
+              maskImage:
+                "linear-gradient(to right, #000 62%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 14%)",
+              maskComposite: "intersect",
+              WebkitMaskImage:
+                "linear-gradient(to right, #000 62%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 14%)",
+              WebkitMaskComposite: "source-in",
+            }}
+          >
+            <Image
+              src="/hero-banner-v2.webp"
+              alt={t.hero.imageAlt}
+              fill
+              sizes="88vw"
+              className="object-contain object-left-bottom"
+              priority
+            />
+          </div>
           {/* Soft blend of the image's bottom edge into the page */}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-28 bg-linear-to-b from-transparent to-night lg:block" />
           <div dir="ltr" className="relative mx-auto grid max-w-7xl items-center px-4 pt-6 sm:px-8 lg:min-h-[min(56.3vw,860px)] lg:grid-cols-[54fr_46fr] lg:pt-[88px]">
@@ -155,11 +167,11 @@ export default async function HomePage({
                 </a>
               </div>
               <p className="mt-3 text-sm text-haze">{t.hero.soonNote}</p>
-              <div className="mt-10 grid grid-cols-2 gap-y-5 sm:flex sm:gap-0 lg:grid lg:max-w-md lg:gap-x-6 lg:gap-y-4 2xl:flex 2xl:max-w-none 2xl:gap-x-0 2xl:gap-y-0">
+              <div className="mt-10 grid grid-cols-2 gap-y-5 sm:flex sm:gap-0 lg:grid lg:max-w-md lg:gap-x-6 lg:gap-y-4">
                 {t.hero.ticks.map((tick, i) => (
                   <div
                     key={tick}
-                    className="flex items-center gap-2.5 text-sm leading-snug whitespace-pre-line text-mist sm:border-s sm:border-white/20 sm:px-5 sm:first:border-0 sm:first:ps-0 lg:border-0 lg:px-0 2xl:border-s 2xl:px-5 2xl:first:border-0 2xl:first:ps-0"
+                    className="flex items-center gap-2.5 text-sm leading-snug whitespace-pre-line text-mist sm:border-s sm:border-white/20 sm:px-5 sm:first:border-0 sm:first:ps-0 lg:border-0 lg:px-0"
                   >
                     {tickIcons[i]}
                     {tick}
@@ -170,7 +182,7 @@ export default async function HomePage({
           </div>
           {/* Phones: same image, showing its scene side */}
           <Image
-            src="/hero-banner.webp"
+            src="/hero-banner-v2.webp"
             alt={t.hero.imageAlt}
             width={1672}
             height={941}

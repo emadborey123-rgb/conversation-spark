@@ -26,7 +26,8 @@ const ar = {
     secondary: "شوف إزاي بتشتغل",
     soonNote: "قريباً: التسجيل بيفتح مع الإطلاق.",
     ticks: ["مدربين\nموثّقين", "احجز\nعلى وقتك", "فيديو جوه\nالمنصة", "إلغاء مجاني\nقبل 24 ساعة"],
-    imageAlt: "متعلم بيتكلم إنجليزي مع مدربه في جلسة فيديو على المنصة",
+    artWords: ["اتكلّم", "طلاقة", "ثقة"],
+    imageAlt: "لابتوب عليه فقاعات محادثة وميكروفون، حواليه سماعات وكوباية وكتب، وحواليها كلمات عن الكلام بثقة",
   },
   how: {
     title: "إزاي بتشتغل الجلسات",
@@ -101,7 +102,8 @@ const en: Dictionary = {
     secondary: "See how it works",
     soonNote: "Coming soon: sign-up opens at launch.",
     ticks: ["Vetted\ncoaches", "Book on\nyour time", "Video inside\nthe platform", "Free cancellation\n24h ahead"],
-    imageAlt: "A learner speaking English with their coach in a video session on the platform",
+    artWords: ["Speak", "Fluency", "Confidence"],
+    imageAlt: "A laptop with chat bubbles and a microphone, surrounded by headphones, a mug and books, and floating words about speaking with confidence",
   },
   how: {
     title: "How sessions work",

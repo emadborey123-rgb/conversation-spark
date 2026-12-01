@@ -43,6 +43,41 @@ const stepBadges = [
 
 const whyAccents = ["from-flame to-gold", "from-violet to-magenta", "from-cyan to-violet", "from-magenta to-flame"];
 
+// Floating words over the hero illustration, translated per language.
+const artWordStyles = [
+  { pos: "left-[29%] top-[17%] -rotate-6", cls: "border-gold/80 bg-[#8a3d12]/60 text-white shadow-[0_0_28px_rgba(245,124,31,.65)]" },
+  { pos: "left-[44%] top-[30%]", cls: "border-[#b38cff] bg-violet/45 text-white shadow-[0_0_28px_rgba(124,77,255,.7)]" },
+  { pos: "left-[73%] top-[20%] rotate-3", cls: "border-cyan/80 bg-[#0b3a5c]/60 text-cyan-50 shadow-[0_0_28px_rgba(34,211,238,.6)]" },
+];
+
+function HeroArt({ alt, words, priority = false, sizes }: { alt: string; words: string[]; priority?: boolean; sizes: string }) {
+  return (
+    <div className="@container relative h-full w-full">
+      <Image
+        src="/hero-illustration-clean.webp"
+        alt={alt}
+        fill
+        sizes={sizes}
+        className="object-contain"
+        style={{
+          maskImage: "radial-gradient(closest-side at 50% 54%, #000 80%, transparent 100%)",
+          WebkitMaskImage: "radial-gradient(closest-side at 50% 54%, #000 80%, transparent 100%)",
+        }}
+        priority={priority}
+      />
+      {words.map((word, i) => (
+        <span
+          key={word}
+          aria-hidden="true"
+          className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 px-[3.2cqw] py-[1.2cqw] text-[4.2cqw] leading-tight font-extrabold whitespace-nowrap backdrop-blur-sm ${artWordStyles[i].pos} ${artWordStyles[i].cls}`}
+        >
+          {word}
+        </span>
+      ))}
+    </div>
+  );
+}
+
 function Soon({ label, className, children }: { label: string; className: string; children: React.ReactNode }) {
   return (
     <span title={label} aria-disabled="true" className={`cursor-not-allowed select-none ${className}`}>
@@ -108,27 +143,12 @@ export default async function HomePage({
       </header>
 
       <main id="top" className="relative">
-        {/* Hero: ED's banner image, used exactly as supplied */}
+        {/* Hero: ED's illustration on the left, text on the right */}
         <section className="relative lg:-mt-[88px]">
           <div
-            className="absolute bottom-0 left-0 hidden aspect-[1672/941] h-[88%] lg:block"
-            style={{
-              maskImage:
-                "linear-gradient(to right, #000 62%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 14%)",
-              maskComposite: "intersect",
-              WebkitMaskImage:
-                "linear-gradient(to right, #000 62%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 14%)",
-              WebkitMaskComposite: "source-in",
-            }}
+            className="absolute bottom-0 left-0 hidden aspect-[950/869] h-[90%] lg:block xl:left-[2%]"
           >
-            <Image
-              src="/hero-banner-v2.webp"
-              alt={t.hero.imageAlt}
-              fill
-              sizes="88vw"
-              className="object-contain object-left-bottom"
-              priority
-            />
+            <HeroArt alt={t.hero.imageAlt} words={t.hero.artWords} sizes="50vw" priority />
           </div>
           {/* Soft blend of the image's bottom edge into the page */}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-28 bg-linear-to-b from-transparent to-night lg:block" />
@@ -180,15 +200,10 @@ export default async function HomePage({
               </div>
             </div>
           </div>
-          {/* Phones: same image, showing its scene side */}
-          <Image
-            src="/hero-banner-v2.webp"
-            alt={t.hero.imageAlt}
-            width={1672}
-            height={941}
-            sizes="100vw"
-            className="mt-10 aspect-[9/9] w-full object-cover object-left sm:aspect-[16/10] lg:hidden"
-          />
+          {/* Phones: same illustration below the text */}
+          <div className="mx-auto mt-10 aspect-[950/869] w-full max-w-xl lg:hidden">
+            <HeroArt alt={t.hero.imageAlt} words={t.hero.artWords} sizes="100vw" />
+          </div>
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-linear-to-b from-transparent to-night lg:hidden" />
         </section>
 

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { HeroProgress } from "@/components/hero-progress";
 import { HowJourney } from "@/components/how-journey";
+import { WhyOrbit } from "@/components/why-orbit";
 import Link from "next/link";
 import { type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -17,7 +18,6 @@ const Bolt = ({ className = "" }: { className?: string }) => (
 
 
 
-const whyAccents = ["from-flame to-gold", "from-violet to-magenta", "from-cyan to-violet", "from-magenta to-flame"];
 
 function Soon({ label, className, children }: { label: string; className: string; children: React.ReactNode }) {
   return (
@@ -141,20 +141,7 @@ export function HomeView({ locale }: { locale: Locale }) {
 <HowJourney locale={locale} title={t.how.title} subtitle={t.how.subtitle} steps={t.how.steps} />
 
         {/* Why us */}
-        <section id="why" className="relative mx-auto max-w-7xl scroll-mt-6 px-4 pb-16 sm:px-8 lg:pb-20">
-          <div className="glow end-[-15%] top-10 h-[520px] w-[520px] bg-violet opacity-30" />
-          <h2 className="relative text-3xl font-extrabold sm:text-4xl">{t.why.title}</h2>
-          <p className="relative mt-2 text-haze">{t.why.subtitle}</p>
-          <div className="relative mt-10 grid gap-6 sm:grid-cols-2">
-            {t.why.items.map((item, i) => (
-              <div key={item.title} className="glass rounded-3xl p-7">
-                <div className={`h-1.5 w-12 rounded-full bg-linear-to-r ${whyAccents[i]}`} />
-                <h3 className="mt-5 text-xl font-bold">{item.title}</h3>
-                <p className="mt-2 leading-relaxed text-haze">{item.body}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+        <WhyOrbit locale={locale} title={t.why.title} subtitle={t.why.subtitle} items={t.why.items} />
 
         {/* Free trial */}
         <section className="mx-auto max-w-7xl px-4 pb-10 sm:px-8">

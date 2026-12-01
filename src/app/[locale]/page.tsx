@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { isLocale, type Locale } from "@/i18n/config";
+import { dirOf, isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
 /* Small inline icons (decorative) */
@@ -34,12 +34,6 @@ const tickIcons = [
 ];
 
 
-// Value messages floating around the hero image (kept in English by design)
-const valueChips = [
-  { label: "Guided Conversations", pos: "right-0 top-[66%]" },
-  { label: "Real Human Coaches", pos: "right-[4%] top-[80%]" },
-  { label: "Speak with Confidence", pos: "left-[4%] top-[91%]" },
-];
 
 const stepBadges = [
   "btn-spark",
@@ -114,98 +108,78 @@ export default async function HomePage({
       </header>
 
       <main id="top" className="relative">
-        {/* Hero */}
-        <section className="mx-auto grid max-w-7xl items-center gap-10 px-4 pt-6 sm:px-8 lg:grid-cols-[1fr_560px] lg:pt-10">
-          <div>
-            <span className="inline-flex items-center gap-2.5 rounded-full border border-violet/70 bg-violet/15 py-1.5 ps-1.5 pe-4 text-sm text-[#e8e6ff]">
-              <span className="btn-spark grid h-6 w-6 place-items-center rounded-full">
-                <Bolt className="h-3.5 w-3.5" />
-              </span>
-              {t.hero.pill}
-            </span>
-            <h1 className="mt-6 text-4xl font-extrabold leading-[1.3] sm:text-5xl lg:text-6xl">
-              {t.hero.title}
-              <br />
-              <span className="text-spark">{t.hero.titleAccent}</span>
-            </h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-mist sm:text-xl">
-              {t.hero.leadStart}
-              <b className="text-gold">{t.hero.leadBold}</b>
-              {t.hero.leadEnd}
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
-              <Soon label={t.soon} className="btn-spark inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-base font-bold sm:text-lg">
-                {t.hero.primary} <span aria-hidden="true">{arrow}</span>
-              </Soon>
-              <a
-                href="#how"
-                className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-white/55 px-6 py-3.5 text-base font-bold hover:border-gold hover:text-gold sm:text-lg"
-              >
-                <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
-                  <circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" strokeWidth="1.6" />
-                  <path d="M10 8 L16 12 L10 16Z" fill="currentColor" />
-                </svg>
-                {t.hero.secondary}
-              </a>
-            </div>
-            <p className="mt-3 text-sm text-haze">{t.hero.soonNote}</p>
-            <div className="mt-10 grid grid-cols-2 gap-y-5 sm:flex sm:gap-0">
-              {t.hero.ticks.map((tick, i) => (
-                <div
-                  key={tick}
-                  className="flex items-center gap-2.5 text-sm leading-snug whitespace-pre-line text-mist sm:border-s sm:border-white/20 sm:px-5 sm:first:border-0 sm:first:ps-0"
-                >
-                  {tickIcons[i]}
-                  {tick}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Hero stage: learner and coach in a live session */}
-          <div className="relative mx-auto w-full max-w-[560px]">
-            <Image
-              src="/hero-session.webp"
-              alt={t.hero.imageAlt}
-              width={900}
-              height={901}
-              sizes="(min-width: 1024px) 560px, 100vw"
-              className="h-auto w-full"
-              style={{
-                maskImage: "radial-gradient(closest-side at 50% 52%, #000 88%, transparent 100%)",
-                WebkitMaskImage: "radial-gradient(closest-side at 50% 52%, #000 88%, transparent 100%)",
-              }}
-              priority
-            />
-            {valueChips.map((chip) => (
-              <div
-                key={chip.label}
-                dir="ltr"
-                className={`glass absolute flex items-center gap-2 rounded-2xl bg-night/40 px-3 py-2 text-xs font-bold whitespace-nowrap shadow-lg shadow-black/30 backdrop-blur-md sm:gap-2.5 sm:px-4 sm:py-2.5 sm:text-[15px] ${chip.pos}`}
-              >
-                <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-green-500 sm:h-6 sm:w-6" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" className="h-3 w-3 sm:h-3.5 sm:w-3.5">
-                    <path d="M4 12 L10 18 L20 6" stroke="#fff" strokeWidth="3.5" fill="none" />
-                  </svg>
+        {/* Hero: ED's banner image, used exactly as supplied */}
+        <section className="relative lg:-mt-[88px]">
+          <Image
+            src="/hero-banner.webp"
+            alt={t.hero.imageAlt}
+            fill
+            sizes="100vw"
+            className="hidden object-cover object-left lg:block"
+            priority
+          />
+          {/* Soft blend of the image's bottom edge into the page */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-28 bg-linear-to-b from-transparent to-night lg:block" />
+          <div dir="ltr" className="relative mx-auto grid max-w-7xl items-center px-4 pt-6 sm:px-8 lg:min-h-[min(56.3vw,860px)] lg:grid-cols-[54fr_46fr] lg:pt-[88px]">
+            <div className="hidden lg:block" />
+            <div dir={dirOf(locale)} className="lg:py-10">
+              <span className="inline-flex items-center gap-2.5 rounded-full border border-violet/70 bg-violet/15 py-1.5 ps-1.5 pe-4 text-sm text-[#e8e6ff]">
+                <span className="btn-spark grid h-6 w-6 place-items-center rounded-full">
+                  <Bolt className="h-3.5 w-3.5" />
                 </span>
-                {chip.label}
+                {t.hero.pill}
+              </span>
+              <h1 className="mt-6 text-4xl font-extrabold leading-[1.3] sm:text-5xl lg:text-[44px] 2xl:text-[54px]">
+                {t.hero.title}
+                <br />
+                <span className="text-spark">{t.hero.titleAccent}</span>
+              </h1>
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-mist sm:text-xl">
+                {t.hero.leadStart}
+                <b className="text-gold">{t.hero.leadBold}</b>
+                {t.hero.leadEnd}
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
+                <Soon label={t.soon} className="btn-spark inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-base font-bold sm:text-lg">
+                  {t.hero.primary} <span aria-hidden="true">{arrow}</span>
+                </Soon>
+                <a
+                  href="#how"
+                  className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-white/55 px-6 py-3.5 text-base font-bold hover:border-gold hover:text-gold sm:text-lg"
+                >
+                  <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+                    <circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                    <path d="M10 8 L16 12 L10 16Z" fill="currentColor" />
+                  </svg>
+                  {t.hero.secondary}
+                </a>
               </div>
-            ))}
+              <p className="mt-3 text-sm text-haze">{t.hero.soonNote}</p>
+              <div className="mt-10 grid grid-cols-2 gap-y-5 sm:flex sm:gap-0 lg:grid lg:max-w-md lg:gap-x-6 lg:gap-y-4 2xl:flex 2xl:max-w-none 2xl:gap-x-0 2xl:gap-y-0">
+                {t.hero.ticks.map((tick, i) => (
+                  <div
+                    key={tick}
+                    className="flex items-center gap-2.5 text-sm leading-snug whitespace-pre-line text-mist sm:border-s sm:border-white/20 sm:px-5 sm:first:border-0 sm:first:ps-0 lg:border-0 lg:px-0 2xl:border-s 2xl:px-5 2xl:first:border-0 2xl:first:ps-0"
+                  >
+                    {tickIcons[i]}
+                    {tick}
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
+          {/* Phones: same image, showing its scene side */}
+          <Image
+            src="/hero-banner.webp"
+            alt={t.hero.imageAlt}
+            width={1672}
+            height={941}
+            sizes="100vw"
+            className="mt-10 aspect-[9/9] w-full object-cover object-left sm:aspect-[16/10] lg:hidden"
+          />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-linear-to-b from-transparent to-night lg:hidden" />
         </section>
 
-        {/* Wave of logo colours */}
-        <svg className="mt-8 block h-[110px] w-full sm:h-[150px]" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="wave" x1="0" x2="1">
-              <stop offset="0" stopColor="#F57C1F" />
-              <stop offset=".5" stopColor="#E0399A" />
-              <stop offset="1" stopColor="#7C4DFF" />
-            </linearGradient>
-          </defs>
-          <path d="M0 110 C250 40 420 150 700 90 C900 45 1050 30 1200 60 V150 H0Z" fill="url(#wave)" opacity=".9" />
-          <path d="M0 130 C300 80 500 150 800 115 C1000 92 1100 100 1200 110 V150 H0Z" fill="#0A0C33" />
-        </svg>
 
         {/* How it works */}
         <section id="how" className="mx-auto max-w-7xl scroll-mt-6 px-4 py-16 sm:px-8 lg:py-20">

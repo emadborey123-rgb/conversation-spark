@@ -8,18 +8,12 @@ const copy = {
     title: "تقدّمك في الكلام",
     sessions: "8 جلسات",
     level: "المستوى",
-    next: "جلستك القادمة",
-    nextTime: "النهارده · 8:00 م",
-    minutes: "25 دقيقة",
   },
   en: {
     tab: "Your progress",
     title: "Speaking progress",
     sessions: "8 sessions",
     level: "Level",
-    next: "Next session",
-    nextTime: "Today · 8:00 PM",
-    minutes: "25 min",
   },
 };
 
@@ -104,29 +98,6 @@ export function HeroProgress({ locale, idPrefix }: { locale: Locale; idPrefix: s
         </svg>
       </div>
 
-      {/* Next session card */}
-      <div className="relative mt-6 flex items-center gap-4 rounded-[26px] border border-violet/60 bg-night-2/85 p-4 shadow-[0_0_36px_rgba(245,124,31,.25)] backdrop-blur-xl sm:w-[92%] sm:p-5">
-        <span className="btn-spark grid h-14 w-14 shrink-0 place-items-center rounded-2xl">
-          <svg viewBox="0 0 24 24" className="h-7 w-7" aria-hidden="true">
-            <rect x="3" y="5" width="18" height="15" rx="3" fill="none" stroke="currentColor" strokeWidth="2.2" />
-            <path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" strokeWidth="2.2" />
-          </svg>
-        </span>
-        <div>
-          <p className="text-sm text-haze">{c.next}</p>
-          <p className="text-base font-extrabold whitespace-nowrap sm:text-lg">{c.nextTime}</p>
-        </div>
-        <span className="ms-auto flex items-center gap-4">
-          <i className="hidden h-12 w-px bg-white/15 sm:block" />
-          <span className="flex items-center gap-1.5 rounded-full bg-green-500/15 px-3 py-1.5 text-sm font-bold whitespace-nowrap text-green-400">
-            <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="2.4" />
-              <path d="M12 7v5l3 2" stroke="currentColor" strokeWidth="2.4" fill="none" strokeLinecap="round" />
-            </svg>
-            {c.minutes}
-          </span>
-        </span>
-      </div>
     </div>
   );
 }

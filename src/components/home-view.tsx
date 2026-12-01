@@ -12,26 +12,6 @@ const Bolt = ({ className = "" }: { className?: string }) => (
 );
 
 
-const tickIcons = [
-  // vetted
-  <svg key="a" viewBox="0 0 24 24" className="h-7 w-7 shrink-0" aria-hidden="true">
-    <path d="M12 2 L15 9 L22 9.5 L16.5 14 L18.5 21 L12 17 L5.5 21 L7.5 14 L2 9.5 L9 9Z" fill="#FDBA2C" />
-  </svg>,
-  // calendar
-  <svg key="b" viewBox="0 0 24 24" className="h-7 w-7 shrink-0" aria-hidden="true">
-    <rect x="3" y="5" width="18" height="15" rx="3" fill="none" stroke="#7C4DFF" strokeWidth="2.2" />
-    <path d="M3 10 H21 M8 3 V7 M16 3 V7" stroke="#7C4DFF" strokeWidth="2.2" />
-  </svg>,
-  // video
-  <svg key="c" viewBox="0 0 24 24" className="h-7 w-7 shrink-0" aria-hidden="true">
-    <rect x="2" y="6" width="14" height="12" rx="3" fill="none" stroke="#22D3EE" strokeWidth="2.2" />
-    <path d="M16 10 L22 7 V17 L16 14Z" fill="#22D3EE" />
-  </svg>,
-  // shield
-  <svg key="d" viewBox="0 0 24 24" className="h-7 w-7 shrink-0" aria-hidden="true">
-    <path d="M12 3 L20 6 V12 C20 17 16 20 12 21 C8 20 4 17 4 12 V6Z" fill="#F57C1F" />
-  </svg>,
-];
 
 
 
@@ -135,32 +115,12 @@ export function HomeView({ locale }: { locale: Locale }) {
                 <Soon label={t.soon} className="btn-spark inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-base font-bold sm:text-lg">
                   {t.hero.primary} <span aria-hidden="true">{arrow}</span>
                 </Soon>
-                <a
-                  href="#how"
-                  className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-white/55 px-6 py-3.5 text-base font-bold hover:border-gold hover:text-gold sm:text-lg"
-                >
-                  <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
-                    <circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" strokeWidth="1.6" />
-                    <path d="M10 8 L16 12 L10 16Z" fill="currentColor" />
-                  </svg>
-                  {t.hero.secondary}
-                </a>
-              </div>
-              <p className="mt-3 text-sm text-haze">{t.hero.soonNote}</p>
-              <div className={`mt-10 grid grid-cols-2 gap-y-5 sm:flex sm:gap-0 ${locale === "en" ? "lg:grid lg:max-w-md lg:gap-x-6 lg:gap-y-4" : ""}`}>
-                {t.hero.ticks.map((tick, i) => (
-                  <div
-                    key={tick}
-                    className={`flex items-center gap-2.5 text-sm leading-snug whitespace-pre-line text-mist sm:border-s sm:border-white/20 sm:px-4 sm:first:border-0 sm:first:ps-0 ${locale === "en" ? "lg:border-0 lg:px-0" : "xl:px-5"}`}
-                  >
-                    {tickIcons[i]}
-                    {tick}
-                  </div>
-                ))}
               </div>
             </div>
-            <div className="hidden lg:block lg:ps-12">
-              <HeroProgress locale={locale} idPrefix="hp-lg" />
+            <div className="hidden lg:flex lg:justify-end lg:ps-16">
+              <div className="w-full max-w-[580px]">
+                <HeroProgress locale={locale} idPrefix="hp-lg" />
+              </div>
             </div>
           </div>
           {/* Phones: progress visual below the text */}

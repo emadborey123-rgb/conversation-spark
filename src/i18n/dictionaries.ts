@@ -23,9 +23,6 @@ const ar = {
     leadBold: "طلاقتك في الإنجليزية",
     leadEnd: "، مهما كان مستواك.",
     primary: "احجز جلستك المجانية",
-    secondary: "شوف إزاي بتشتغل",
-    soonNote: "قريباً: التسجيل بيفتح مع الإطلاق.",
-    ticks: ["مدربين\nموثّقين", "احجز\nعلى وقتك", "فيديو جوه\nالمنصة", "إلغاء مجاني\nقبل 24 ساعة"],
   },
   how: {
     title: "إزاي بتشتغل الجلسات",
@@ -97,9 +94,6 @@ const en: Dictionary = {
     leadBold: "your English fluency",
     leadEnd: ", whatever your level.",
     primary: "Book your free session",
-    secondary: "See how it works",
-    soonNote: "Coming soon: sign-up opens at launch.",
-    ticks: ["Vetted\ncoaches", "Book on\nyour time", "Video inside\nthe platform", "Free cancellation\n24h ahead"],
   },
   how: {
     title: "How sessions work",
